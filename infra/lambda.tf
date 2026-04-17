@@ -11,7 +11,7 @@ module "lambda" {
   memory_size     = 128
   timeout         = 300
   tracing_mode    = "PassThrough"
-  build_in_docker = false
+  build_in_docker = true
   store_on_s3     = data.aws_caller_identity.this.id != "000000000000"
   s3_bucket       = data.aws_caller_identity.this.id != "000000000000" ? aws_s3_bucket.this.id : null
   s3_prefix       = data.aws_caller_identity.this.id != "000000000000" ? format("lambda/%s/%s/", local.app_id, each.value.name) : null
